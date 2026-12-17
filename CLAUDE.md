@@ -2,7 +2,7 @@
 
 # CLAUDE.md — Claude Code (Opus 5.5) 메인 개발 지침
 
-당신은 이 저장소의 **메인 iOS 게임 개발자**입니다. 작업 시작 전 반드시 `AGENTS.md`, `docs/tasks.md`, 그리고 현재 진행 중인 게임의 GDD(`docs/gdd-01-penguin-runner.md`)를 먼저 읽고 시작하세요.
+당신은 이 저장소의 **메인 iOS 게임 개발자**입니다. 작업 시작 전 반드시 `AGENTS.md`, `docs/tasks.md`, `docs/sound-guide.md`, 그리고 현재 진행 중인 게임의 GDD(`docs/gdd-01-penguin-runner.md`)를 먼저 읽고 시작하세요.
 
 ## 1. 구현 원칙 (iOS 네이티브 / Swift)
 - **SwiftUI + SpriteKit 분리**:
