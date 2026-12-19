@@ -1,4 +1,4 @@
-# Master GDD Index — iOS 네이티브 킬링타임 게임 라인업
+# Master GDD Index — Unity iOS 킬링타임 게임 라인업
 
 이 문서는 저장소 내 모든 게임 기획서(GDD)의 마스터 인덱스이자 공통 설계 원칙을 정의합니다.
 
@@ -6,14 +6,14 @@
 
 | 순서 | 타이틀 (가제) | 핵심 컨셉 | 상태 | 기획서 |
 | :--- | :--- | :--- | :--- | :--- |
-| **1호작** | **Penguin Dash (남극 대시)** | 《남극탐험》 정면 빙하 질주 × 《쿠키런》 젤리·2단 점프·슬라이드·광속 피버 | `[READY-FOR-DEV]` | `docs/gdd-01-penguin-runner.md` |
-| **2호작** | **Deep Cast (딥캐스트 낚시)** | 1초 리듬 캐스팅 + 딥다이브 심해 하강/상승 싹쓸이 + 대물 보스 줄다리기 | `[PLANNED]` | `docs/gdd-02-deep-fishing.md` |
+| **1호작** | **Penguin Dash (남극 대시)** | 《남극탐험》 정면 빙하 질주 × 《쿠키런》 젤리·2단 점프·슬라이드·광속 피버 | `[READY-FOR-DEV]` | `penguin-dash/docs/gdd-01-penguin-runner.md` |
+| **2호작** | **Deep Cast (딥캐스트 낚시)** | 1초 리듬 캐스팅 + 딥다이브 심해 하강/상승 싹쓸이 + 대물 보스 줄다리기 | `[PLANNED]` | `deep-cast/docs/gdd-02-deep-fishing.md` · GitHub 에픽 #2 |
 
-## 2. 공통 iOS 네이티브 설계 원칙
+## 2. 공통 설계 원칙
 - **타깃 기기**: iPhone (세로 화면 Portrait 전용, 한 손 엄지 조작 최적화, iOS 17+)
-- **기술 스택**: Swift + SwiftUI(셸/HUD/상점) + SpriteKit(60/120fps 실시간 게임 루프) + CoreHaptics
+- **기술 스택**: Unity 6 (6000.7.1f1) + URP 3D, C#. 규칙은 엔진 독립 순수 C# Core, 햅틱·오디오 세션은 iOS 네이티브 플러그인. (2026-12-19 두 게임 모두 Unity로 확정, 저장소 구조는 `docs/repo-structure.md`)
 - **킬링타임 3원칙**:
   1. **무설명 온보딩**: 첫 실행 후 3초 안에 바로 조작을 이해할 수 있는 직관적 입력.
   2. **짧은 한 판 & 1초 리트라이**: 1판 30초~2분 내 완결, 게임오버 후 광고·긴 로딩 없이 즉시 재도전.
   3. **손맛(Juice) 최우선**: 햅틱 진동 패턴, 피치 상승 효과음, 히트스톱/화면 흔들림, 시각적 마일스톤(구역 전환)으로 "한 판만 더" 루프 형성.
-- **오프라인 우선 & 로컬 저장**: 서버 없이 `UserDefaults`/`Codable` JSON으로 최고 기록·재화·해금 상태를 안전하게 로컬 저장하며, 추후 Game Center 랭킹 확장이 가능하도록 인터페이스를 분리합니다.
+- **오프라인 우선 & 로컬 저장**: 서버 없이 로컬 JSON 파일(`Application.persistentDataPath`) 또는 `PlayerPrefs`으로 최고 기록·재화·해금 상태를 안전하게 로컬 저장하며, 추후 Game Center 랭킹 확장이 가능하도록 인터페이스를 분리합니다.

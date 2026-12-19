@@ -1,6 +1,6 @@
 # 사운드 설계 & 에셋 제작 가이드 (SFX · BGM)
 
-이 문서는 **1호작 `Penguin Dash`** 와 **2호작 `Deep Cast`** 의 iOS 네이티브 사운드 구현 기준(Opus 참조용)과 외부 사운드 에셋(Suno · JSFXR 등) 제작·적용 규칙을 정의합니다.
+이 문서는 **1호작 `Penguin Dash`** 와 **2호작 `Deep Cast`** 의 iOS(Unity) 사운드 구현 기준(Opus 참조용)과 외부 사운드 에셋(Suno · JSFXR 등) 제작·적용 규칙을 정의합니다.
 
 ---
 
@@ -18,24 +18,21 @@
 ### 1.2 iOS 오디오 세션 & UX 규칙
 - `AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])` 사용:
   - 사용자의 무음 스위치(하드웨어 벨소리/무음 토글)를 존중하고, Apple Music·Spotify 등 백그라운드 음악을 강제 중단하지 않음.
-- 설정 화면에서 **BGM ON/OFF**, **SFX ON/OFF**, **햅틱 ON/OFF** 개별 토글 제공 (`UserDefaults` 저장).
+- 설정 화면에서 **BGM ON/OFF**, **SFX ON/OFF**, **햅틱 ON/OFF** 개별 토글 제공 (Unity `PlayerPrefs` 저장).
 - 앱 백그라운드 전환(`sceneWillResignActive`) 시 BGM 자동 일시정지, 복귀 시 재개.
 
-### 1.3 번들 폴더 및 포맷 표준
+### 1.3 번들 폴더 및 포맷 표준 (Unity, 2026-12-19 갱신)
 ```text
-src/PenguinDash/PenguinDash/Resources/Audio/
+<game>/<UnityProject>/Assets/<Game>/Resources/Audio/
 ├── BGM/
-│   ├── bgm_penguin_main.m4a      # 일반 주행 루프 (AAC 128~192kbps, 44.1kHz)
-│   └── bgm_penguin_fever.m4a     # 광속 피버 루프
-└── SFX/                          # (선택) 코드 합성 대신 교체할 .wav / .caf 파일
-    └── sfx_*.caf
+│   ├── bgm_penguin_main.ogg      # 일반 주행 루프 (Unity Import: Vorbis 또는 AAC로 압축, Load Type Streaming)
+│   └── bgm_penguin_fever.ogg     # 광속 피버 루프
+└── SFX/                          # (선택) 코드 합성 대신 교체할 효과음
+    └── sfx_*.wav                 # Load Type Decompress On Load (재생 지연 없음)
 ```
-- **SFX 포맷**: `.caf` 또는 `.wav` (압축 해제 지연 없음)
-- **BGM 포맷**: `.m4a` (AAC, 용량 절약 + iOS 하드웨어 디코딩)
-- macOS 변환 예시 (`.mp3`/`.wav` → `.m4a`):
-  ```bash
-  afconvert -f m4af -d aac input.wav output.m4a
-  ```
+- Unity는 `.m4a`·`.caf`를 가져오지 못합니다. 원본은 BGM `.ogg`/`.mp3`, SFX `.wav`로 넣고, iOS용 압축 형식은 Unity Import Settings에서 정합니다.
+- 오디오 파일은 Git LFS로 커밋됩니다(`.gitattributes`).
+- 이전 SpriteKit 버전 경로(`penguin-dash/spritekit/src/PenguinDash/PenguinDash/Resources/Audio/`, `.m4a`/`.caf`)는 보관용입니다.
 
 ---
 
