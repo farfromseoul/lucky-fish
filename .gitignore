@@ -1,35 +1,12 @@
+# 저장소 공통 무시 목록
+# Unity 프로젝트별 무시 목록은 각 Unity 프로젝트 루트의 .gitignore에 있습니다
+# (예: penguin-dash/PenguinDash3D/.gitignore). 저장소를 게임별로 나눌 때 그대로 따라갑니다.
+
 # macOS
 .DS_Store
 .AppleDouble
 .LSOverride
 ._*
-
-# Xcode / Swift / iOS
-build/
-DerivedData/
-*.pbxuser
-!default.pbxuser
-*.mode1v3
-!default.mode1v3
-*.mode2v3
-!default.mode2v3
-*.perspectivev3
-!default.perspectivev3
-xcuserdata/
-*.xccheckout
-*.moved-aside
-*.xcscmblueprint
-*.xcworkspace/xcuserdata/
-*.xcodeproj/xcuserdata/
-*.xcodeproj/project.xcworkspace/xcuserdata/
-*.hmap
-*.ipa
-*.dSYM.zip
-*.dSYM
-.build/
-.swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
-Packages/
-Package.pins
 
 # Signing & Secrets (Never commit)
 *.p12
@@ -43,6 +20,26 @@ Package.pins
 # Editor & AI local temp
 .vscode/
 .idea/
+.vs/
 *.swp
 *.swo
 .claude/settings.local.json
+
+# dotnet (Unity 밖 코어 테스트: */tests/*)
+bin/
+obj/
+TestResults/
+
+# Xcode / Swift / iOS (보관용 SpriteKit 버전, Unity가 내보낸 Xcode 프로젝트)
+build/
+DerivedData/
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.xcscmblueprint
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+.build/
+.swiftpm/

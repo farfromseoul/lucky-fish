@@ -1,0 +1,64 @@
+# Unity 프로젝트 무시 목록 (이 파일이 있는 폴더 = Unity 프로젝트 루트)
+# 바탕: github/gitignore 의 Unity.gitignore. 앞의 / 는 이 폴더 기준입니다.
+# 커밋하는 것: Assets/ (모든 .meta 포함), Packages/manifest.json, Packages/packages-lock.json, ProjectSettings/
+
+# Unity가 다시 만드는 폴더
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Asset Store 도구, JetBrains Rider 플러그인
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# Addressables 빌드 결과
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# IDE가 만드는 솔루션·프로젝트 파일 (Unity가 매번 다시 생성)
+.vs/
+.vscode/
+.idea/
+.consulo/
+.gradle/
+ExportedObj/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# 디버그 심볼 .meta
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# 크래시·로그
+sysinfo.txt
+mono_crash.*
+*.log
+
+# 빌드 산출물
+*.apk
+*.aab
+*.unitypackage
+*.unitypackage.meta
+*.app
+*.ipa
+crashlytics-buildconfig.properties
